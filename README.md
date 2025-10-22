@@ -69,6 +69,27 @@ Todos os pontos onde o front hoje usa `localStorage` têm comentários indicando
 
 Nos arquivos `js/storage.js`, `js/events.js` e `js/main.js` existem comentários em português que mostram exemplos pseudocódigo de chamadas `fetch` para esses endpoints.
 
+Testabilidade (E2E / Playwright / Cypress)
+Todos os elementos importantes possuem `id` e muitos possuem `data-testid` para testes E2E. Exemplos:
+
+- Login
+	- `#login-email` / `data-testid="input-login-email"`
+	- `#login-password` / `data-testid="input-login-password"`
+	- `#btn-login` / `data-testid="btn-login"`
+
+- Dashboard / Eventos
+	- `#btn-add-event` / `data-testid="btn-add-event"`
+	- Evento (card): `data-testid="event-name-<id>"`
+	- Botões por evento: `data-testid="btn-details-<id>", btn-edit-<id>, btn-delete-<id>`
+
+- Formulário de evento
+	- `#event-name` / `data-testid="input-event-name"`
+	- `#event-date` / `data-testid="input-event-date"`
+	- `#event-time` / `data-testid="input-event-time"`
+	- `#event-location` / `data-testid="input-event-location"`
+	- `#btn-save-event` / `data-testid="btn-save-event"`
+	- Mensagens inline (para asserts): `#error-event-name`, `#error-event-date`, `#error-event-location`
+
 Casos de teste sugeridos
 - Validação de login (campos obrigatórios)
 - Criação de evento: falha se data <= hoje (assert toast + `#error-event-date`)
@@ -90,7 +111,7 @@ json-server --watch db.json --port 3000
 
 Identificação
 - Nome do projeto: EventHub — Sistema de Gerenciamento de Eventos
-- Desenvolvido por: Arthur Lima Gomes
+- Desenvolvido por: Arthur Lima Gomes (front end)
 - Parte: Front-end
 - Disciplina: Teste de Software
-- Repositório: https://github.com/bornfps/EventHub-test.git
+- Repositório: (colocar link depois)
