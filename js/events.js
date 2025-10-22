@@ -48,7 +48,7 @@ const Events = (function(){
     if(Storage.loadEvents().length===0){
       const sample = [
         {id:generateId(), name:'Conferência de QA', description:'Um encontro sobre boas práticas em testes', date: new Date(Date.now()+86400000).toISOString().slice(0,10), time:'09:00', location:'Auditório A', participants:[]},
-        {id:generateId(), name:'Workshop React', description:'Hands-on com React 18', date: new Date(Date.now()+3*86400000).toISOString().slice(0,10), time:'14:00', location:'Lab 2', participants:[]}
+        {id:generateId(), name:'Workshop React', description:'Hands-on com React 18', date: new Date(Date.now()+3*86400000).toISOString().slice(0,10), time:'14:00', location:'Lab 2', participants:[]},
       ];
       Storage.saveEvents(sample);
     }

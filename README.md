@@ -114,4 +114,4 @@ Identificação
 - Desenvolvido por: Arthur Lima Gomes (front end)
 - Parte: Front-end
 - Disciplina: Teste de Software
-- Repositório: (colocar link depois)
+- Repositório:https://github.com/bornfps/EventHub-test

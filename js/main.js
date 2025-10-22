@@ -6,7 +6,7 @@
   const todo = [];
 
   function init(){
-    // initial UI based on auth
+    // função inicial UI baseada na autenticação
   // OBS: Ponto de integração com backend / autenticação
   // Aqui você poderia validar um token de autenticação armazenado em cookies/localStorage
   // chamando GET /api/auth/me ou similar para atualizar a sessão e informações do usuário.
