@@ -1,157 +1,512 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>EventHub – Sistema de Gerenciamento de Eventos</title>
-
-    <!-- Bootstrap 5 CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css">
-  </head>
-  <body>
-    <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top">
-      <div class="container-fluid">
-        <a class="navbar-brand" href="#" id="brand">EventHub</a>
-        <div class="d-flex">
-          <span class="navbar-text me-3 text-white d-none d-md-block">Desenvolvido por: Equipe 4</span>
-          <button class="btn btn-outline-light" id="btn-logout" data-testid="btn-logout">Sair</button>
-        </div>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EventHub – Sistema de Gerenciamento de Eventos e Bilheteria</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#" class="navbar-brand">
+        <i class="bi bi-calendar-event"></i>
+        <span>SeuBilhete</span>
+      </a>
+      <div class="nav-right">
+        <span class="user-info" id="user-info">Bem-vindo, Usuário</span>
+        <button class="btn btn-outline-light btn-sm" id="btn-logout">
+          <i class="bi bi-box-arrow-right"></i> Sair
+        </button>
       </div>
-    </nav>
+    </div>
+  </nav>
 
-    <main class="container my-5 pt-5" id="app">
-<!-- Visualização de login -->
-       <section id="view-login" class="card mx-auto mt-5 shadow-sm" style="max-width:420px;">
-        <div class="card-body">
-          <h4 class="card-title mb-3">Entrar no EventHub</h4>
-          <form id="form-login" novalidate>
-            <div class="mb-3">
-              <label for="login-email" class="form-label">E-mail</label>
-              <input type="email" class="form-control" id="login-email" data-testid="input-login-email" required />
-              <div class="invalid-feedback">Por favor insira um e-mail válido.</div>
-            </div>
-            <div class="mb-3">
-              <label for="login-password" class="form-label">Senha</label>
-              <input type="password" class="form-control" id="login-password" data-testid="input-login-password" required minlength="4" />
-              <div class="invalid-feedback">Senha obrigatória (mínimo 4 caracteres).</div>
-            </div>
-            <button type="submit" class="btn btn-primary w-100" id="btn-login" data-testid="btn-login">Entrar</button>
-          </form>
-        </div>
-      </section>
-
-      <!-- Visualização Dashboard -->
-      <section id="view-dashboard" class="d-none">
-        <div class="d-flex justify-content-between align-items-center mb-4">
-          <h2>Eventos</h2>
-          <div>
-            <input type="search" id="search-input" class="form-control d-inline-block me-2" style="width:220px;" placeholder="Pesquisar" data-testid="input-search" />
-            <button class="btn btn-success" id="btn-add-event" data-testid="btn-add-event">Adicionar Novo Evento</button>
-          </div>
-        </div>
-
-        <div id="events-list" class="row gy-3">
-          <!-- lista de cartões -->
-        </div>
-
-        <footer class="mt-5 text-muted text-center">
-          <small>EventHub – Sistema de Gerenciamento de Eventos • Desenvolvido por: Equipe 4 • <a href="https://github.com/bornfps/EventHub-test">GitHub</a></small>
-        </footer>
-      </section>
-
-      <!-- Modelo de Formulário de Evento -->
-  <div class="modal fade" id="modal-event" tabindex="-1">
-        <div class="modal-dialog">
-          <div class="modal-content">
-            <form id="form-event" class="needs-validation" novalidate>
-              <div class="modal-header">
-                <h5 class="modal-title" id="modal-event-title">Novo Evento</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
-              </div>
-              <div class="modal-body">
-                <input type="hidden" id="event-id" />
-                <div class="mb-3">
-                  <label for="event-name" class="form-label">Nome</label>
-                  <input type="text" id="event-name" class="form-control" data-testid="input-event-name" required />
-                  <div class="invalid-feedback" id="error-event-name" data-testid="error-event-name">Nome é obrigatório.</div>
-                </div>
-                <div class="mb-3">
-                  <label for="event-desc" class="form-label">Descrição</label>
-                  <textarea id="event-desc" class="form-control" rows="3" data-testid="input-event-desc"></textarea>
-                </div>
-                <div class="row">
-                  <div class="col-6 mb-3">
-                    <label for="event-date" class="form-label">Data</label>
-                    <input type="date" id="event-date" class="form-control" data-testid="input-event-date" required />
-                    <div class="invalid-feedback" id="error-event-date" data-testid="error-event-date">Data é obrigatória.</div>
-                  </div>
-                  <div class="col-6 mb-3">
-                    <label for="event-time" class="form-label">Horário</label>
-                    <input type="time" id="event-time" class="form-control" data-testid="input-event-time" required />
-                    <div class="invalid-feedback">Horário é obrigatório.</div>
-                  </div>
-                </div>
-                <div class="mb-3">
-                  <label for="event-location" class="form-label">Local</label>
-                  <input type="text" id="event-location" class="form-control" data-testid="input-event-location" required />
-                  <div class="invalid-feedback" id="error-event-location" data-testid="error-event-location">Local é obrigatório.</div>
-                </div>
-              </div>
-              <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
-                <button type="submit" class="btn btn-primary" id="btn-save-event" data-testid="btn-save-event">Salvar</button>
-              </div>
-            </form>
-          </div>
-        </div>
+  <!-- Login View -->
+  <section id="view-login" class="login-view">
+    <div class="login-card">
+      <div class="login-header">
+        <i class="bi bi-calendar-event"></i>
+        <h1>SeuBilhete</h1>
+        <p>Sistema de Gerenciamento de Eventos e Bilheteria</p>
       </div>
-
-      <!-- Modelo de Detalhes do Evento -->
-  <div class="modal fade" id="modal-details" tabindex="-1">
-        <div class="modal-dialog">
-          <div class="modal-content">
-            <div class="modal-header">
-              <h5 class="modal-title" id="details-title">Detalhes do Evento</h5>
-              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
-            </div>
-            <div class="modal-body" id="details-body">
-              <!-- detalhes injetados -->
-            </div>
-            <div class="modal-footer">
-              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Voltar</button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Confirmar exclusão modelo -->
-  <div class="modal fade" id="modal-delete" tabindex="-1">
-        <div class="modal-dialog modal-sm">
-          <div class="modal-content">
-            <div class="modal-body">
-              <p>Deseja realmente excluir este evento?</p>
-              <div class="d-flex justify-content-end">
-                <button class="btn btn-secondary me-2" data-bs-dismiss="modal">Cancelar</button>
-                <button class="btn btn-danger" id="btn-confirm-delete" data-testid="btn-confirm-delete">Excluir</button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
       
-      <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 1100">
-        <div id="toast-container"></div>
+      <form id="form-login" novalidate>
+        <div class="form-group">
+          <label for="login-email">E-mail</label>
+          <input 
+            type="email" 
+            id="login-email" 
+            class="form-control" 
+            placeholder="seu@email.com"
+            data-testid="input-login-email" 
+            required>
+          <div class="error-message">Por favor, insira um e-mail válido.</div>
+        </div>
+        
+        <div class="form-group">
+          <label for="login-password">Senha</label>
+          <div class="password-wrapper">
+            <input 
+              type="password" 
+              id="login-password" 
+              class="form-control" 
+              placeholder="••••••••"
+              data-testid="input-login-password" 
+              required 
+              minlength="4">
+            <button type="button" class="password-toggle" id="password-toggle">
+              <i class="bi bi-eye"></i>
+            </button>
+            <div class="error-message">Senha obrigatória (mínimo 4 caracteres).</div>
+          </div>
+          </div>
+        
+        <a href="#" class="forgot-password">Novo Cadastro</a>
+        
+        <button type="submit" class="btn btn-primary btn-block" id="btn-login" data-testid="btn-login">
+          <span class="btn-text">Entrar</span>
+          <span class="btn-loading" style="display: none;">
+            <i class="bi bi-hourglass-split spinner"></i> Entrando...
+          </span>
+        </button>
+      </form>
+      
+      <div class="login-footer">
+        <small>SeuBilhete © 2025 - Desenvolvido por Equipe 4</small>
       </div>
+    </div>
+  </section>
 
-    </main>
+  <!-- Dashboard View -->
+  <section id="view-dashboard" class="dashboard-view" style="display: none;">
+    <!-- Hero Section -->
+    <div class="hero-section">
+      <div class="hero-content">
+        <h1 class="hero-title">Bem-vindo ao SeuBilhete</h1>
+        <p class="hero-subtitle">Gerencie seus eventos com facilidade e profissionalismo</p>
+      </div>
+      
+      <!-- Statistics Cards -->
+      <div class="stats-grid" id="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon" style="background: linear-gradient(135deg, #FF6B00 0%, #FF8C00 100%);">
+            <i class="bi bi-calendar-event"></i>
+          </div>
+          <div class="stat-content">
+            <div class="stat-value" id="stat-total-events">0</div>
+            <div class="stat-label">Total de Eventos</div>
+            <div class="stat-change positive">
+              <i class="bi bi-arrow-up"></i> 12% vs mês anterior
+            </div>
+          </div>
+        </div>
+        
+        <div class="stat-card">
+          <div class="stat-icon" style="background: linear-gradient(135deg, #10B981 0%, #059669 100%);">
+            <i class="bi bi-ticket-perforated"></i>
+          </div>
+          <div class="stat-content">
+            <div class="stat-value" id="stat-tickets-sold">0</div>
+            <div class="stat-label">Ingressos Vendidos</div>
+            <div class="stat-change positive">
+              <i class="bi bi-arrow-up"></i> 8% vs mês anterior
+            </div>
+          </div>
+        </div>
+        
+        <div class="stat-card">
+          <div class="stat-icon" style="background: linear-gradient(135deg, #06B6D4 0%, #0891B2 100%);"> <i class="bi bi-ticket-perforated"></i>
+          </div>
+          <div class="stat-content">
+            <div class="stat-value" id="stat-available-tickets">0</div> <div class="stat-label">Ingressos Disponíveis</div>
+            <div class="stat-change neutral">
+              <i class="bi bi-bar-chart-line"></i> Total em estoque
+            </div>
+          </div>
+        </div>
+        
+        <div class="stat-card">
+          <div class="stat-icon" style="background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);">
+            <i class="bi bi-clock-history"></i>
+          </div>
+          <div class="stat-content">
+            <div class="stat-value" id="stat-upcoming">0</div>
+            <div class="stat-label">Próximos Eventos</div>
+            <div class="stat-change neutral">
+              <i class="bi bi-dash"></i> Próximos 30 dias
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="js/storage.js"></script>
-    <script src="js/auth.js"></script>
-    <script src="js/events.js"></script>
-    <script src="js/ui.js"></script>
-    <script src="js/main.js"></script>
-  </body>
+    <!-- Featured Events Carousel -->
+    <div class="featured-section">
+      <h2 class="section-title">
+        <i class="bi bi-star-fill"></i> Eventos em Destaque
+      </h2>
+      <div class="carousel-container">
+        <button class="carousel-btn carousel-prev" id="carousel-prev">
+          <i class="bi bi-chevron-left"></i>
+        </button>
+        <div class="carousel-wrapper" id="featured-carousel">
+          <!-- Featured events will be inserted here -->
+        </div>
+        <button class="carousel-btn carousel-next" id="carousel-next">
+          <i class="bi bi-chevron-right"></i>
+        </button>
+        <div class="carousel-dots" id="carousel-dots"></div>
+      </div>
+    </div>
+
+    <!-- Filters and Controls -->
+    <div class="controls-section">
+      <div class="controls-left">
+        <div class="search-wrapper">
+          <i class="bi bi-search"></i>
+          <input 
+            type="search" 
+            id="search-input" 
+            class="search-input" 
+            placeholder="Pesquisar eventos..."
+            data-testid="input-search">
+        </div>
+        
+        <select id="category-filter" class="filter-select">
+          <option value="Todos">Todas Categorias</option>
+          <option value="Música">Música</option>
+          <option value="Esportes">Esportes</option>
+          <option value="Teatro">Teatro</option>
+          <option value="Conferência">Conferências</option>
+          <option value="Entretenimento">Entretenimento</option>
+          <option value="Workshop">Workshops</option>
+        </select>
+        
+        <select id="sort-filter" class="filter-select">
+          <option value="date">Ordenar por Data</option>
+          <option value="price-asc">Preço: Menor para Maior</option>
+          <option value="price-desc">Preço: Maior para Menor</option>
+          <option value="popularity">Popularidade</option>
+        </select>
+      </div>
+      
+      <div class="controls-right">
+        <div class="view-toggle">
+          <button class="view-btn active" data-view="grid" title="Visualização em Grade">
+            <i class="bi bi-grid-3x3-gap"></i>
+          </button>
+          <button class="view-btn" data-view="list" title="Visualização em Lista">
+            <i class="bi bi-list-ul"></i>
+          </button>
+          <button class="view-btn" data-view="calendar" title="Visualização em Calendário">
+            <i class="bi bi-calendar3"></i>
+          </button>
+        </div>
+        
+        <button class="btn btn-primary" id="btn-add-event" data-testid="btn-add-event">
+          <i class="bi bi-plus-lg"></i> Adicionar Evento
+        </button>
+      </div>
+    </div>
+
+    <!-- Events Grid -->
+    <div class="events-section">
+      <div id="events-list" class="events-grid">
+        <!-- Event cards will be inserted here -->
+      </div>
+      
+      <!-- Empty State -->
+      <div id="empty-state" class="empty-state" style="display: none;">
+        <i class="bi bi-calendar-x"></i>
+        <h3>Nenhum evento encontrado</h3>
+        <p>Não encontramos eventos que correspondam aos seus critérios de pesquisa.</p>
+        <button class="btn btn-primary" id="btn-create-first">
+          <i class="bi bi-plus-lg"></i> Criar Primeiro Evento
+        </button>
+      </div>
+      
+      <!-- Loading State -->
+      <div id="loading-state" class="loading-state" style="display: none;">
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-content">
+        <div class="footer-column">
+          <div class="footer-brand">
+            <i class="bi bi-calendar-event"></i>
+            <span>SeuBilhete</span>
+          </div>
+          <p>A melhor plataforma para gerenciar eventos e vender ingressos online.</p>
+        </div>
+        
+        <div class="footer-column">
+          <h4>Links Rápidos</h4>
+          <ul>
+            <li><a href="#">Sobre</a></li>
+            <li><a href="#">Contato</a></li>
+            <li><a href="#">Termos de Uso</a></li>
+            <li><a href="#">Privacidade</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-column">
+          <h4>Redes Sociais</h4>
+          <div class="social-links">
+            <a href="#" title="Facebook"><i class="bi bi-facebook"></i></a>
+            <a href="#" title="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="#" title="Twitter"><i class="bi bi-twitter"></i></a>
+            <a href="#" title="LinkedIn"><i class="bi bi-linkedin"></i></a>
+          </div>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <small>SeuBilhete © 2025 - Desenvolvido por Equipe 4 • <a href="https://github.com/bornfps/EventHub-test" target="_blank">GitHub</a></small>
+      </div>
+    </footer>
+  </section>
+
+  <!-- Modal: Add/Edit Event -->
+  <div class="modal" id="modal-event">
+    <div class="modal-dialog modal-large">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 class="modal-title" id="modal-event-title">
+            <i class="bi bi-calendar-plus"></i> Novo Evento
+          </h3>
+          <button class="modal-close" data-modal="modal-event">
+            <i class="bi bi-x-lg"></i>
+          </button>
+        </div>
+        
+        <form id="form-event" novalidate>
+          <input type="hidden" id="event-id">
+          
+          <!-- Tabs -->
+          <div class="modal-tabs">
+            <button type="button" class="tab-btn active" data-tab="tab-basic">
+              <i class="bi bi-info-circle"></i> Informações Básicas
+            </button>
+            <button type="button" class="tab-btn" data-tab="tab-datetime">
+              <i class="bi bi-clock"></i> Data e Local
+            </button>
+            <button type="button" class="tab-btn" data-tab="tab-tickets">
+              <i class="bi bi-ticket"></i> Ingressos
+            </button>
+            <button type="button" class="tab-btn" data-tab="tab-image">
+              <i class="bi bi-image"></i> Imagem
+            </button>
+          </div>
+          
+          <div class="modal-body">
+            <!-- Tab 1: Basic Info -->
+            <div class="tab-content active" id="tab-basic">
+              <div class="form-group">
+                <label for="event-name">Nome do Evento *</label>
+                <input 
+                  type="text" 
+                  id="event-name" 
+                  class="form-control" 
+                  placeholder="Ex: Festival de Música 2025"
+                  data-testid="input-event-name" 
+                  required>
+                <div class="error-message" data-testid="error-event-name">Nome é obrigatório.</div>
+              </div>
+              
+              <div class="form-group">
+                <label for="event-desc">Descrição</label>
+                <textarea 
+                  id="event-desc" 
+                  class="form-control" 
+                  rows="4" 
+                  placeholder="Descreva o evento..."
+                  data-testid="input-event-desc"></textarea>
+              </div>
+              
+              <div class="form-group">
+                <label for="event-category">Categoria *</label>
+                <select id="event-category" class="form-control" required>
+                  <option value="">Selecione uma categoria</option>
+                  <option value="Música">🎵 Música</option>
+                  <option value="Esportes">⚽ Esportes</option>
+                  <option value="Teatro">🎭 Teatro</option>
+                  <option value="Conferência">💼 Conferência</option>
+                  <option value="Entretenimento">🎪 Entretenimento</option>
+                  <option value="Workshop">📚 Workshop</option>
+                </select>
+              </div>
+            </div>
+            
+            <!-- Tab 2: Date & Location -->
+            <div class="tab-content" id="tab-datetime">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="event-date">Data *</label>
+                  <input 
+                    type="date" 
+                    id="event-date" 
+                    class="form-control" 
+                    data-testid="input-event-date" 
+                    required>
+                  <div class="error-message" data-testid="error-event-date">Data é obrigatória.</div>
+                </div>
+                
+                <div class="form-group">
+                  <label for="event-time">Horário *</label>
+                  <input 
+                    type="time" 
+                    id="event-time" 
+                    class="form-control" 
+                    data-testid="input-event-time" 
+                    required>
+                  <div class="error-message">Horário é obrigatório.</div>
+                </div>
+              </div>
+              
+              <div class="form-group">
+                <label for="event-location">Local *</label>
+                <input 
+                  type="text" 
+                  id="event-location" 
+                  class="form-control" 
+                  placeholder="Ex: Arena Central, São Paulo"
+                  data-testid="input-event-location" 
+                  required>
+                <div class="error-message" data-testid="error-event-location">Local é obrigatório.</div>
+              </div>
+            </div>
+            
+            <!-- Tab 3: Tickets -->
+            <div class="tab-content" id="tab-tickets">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="event-price">Preço (R$) *</label>
+                  <input 
+                    type="number" 
+                    id="event-price" 
+                    class="form-control" 
+                    placeholder="0.00" 
+                    min="0" 
+                    step="0.01" 
+                    required>
+                </div>
+                
+                <div class="form-group">
+                  <label for="event-capacity">Capacidade *</label>
+                  <input 
+                    type="number" 
+                    id="event-capacity" 
+                    class="form-control" 
+                    placeholder="100" 
+                    min="1" 
+                    required>
+                </div>
+              </div>
+              
+              <div class="info-box">
+                <i class="bi bi-info-circle"></i>
+                <p>Defina o preço e a capacidade total de ingressos disponíveis para este evento.</p>
+              </div>
+            </div>
+            
+            <!-- Tab 4: Image -->
+            <div class="tab-content" id="tab-image">
+              <div class="form-group">
+                <label>Imagem do Evento</label>
+                <div class="image-upload-area" id="image-upload-area">
+                  <i class="bi bi-cloud-upload"></i>
+                  <p>Arraste uma imagem ou clique para selecionar</p>
+                  <small>Formatos aceitos: JPG, PNG, GIF (max 5MB)</small>
+                  <input type="file" id="event-image" accept="image/*" style="display: none;">
+                </div>
+                <div class="image-preview" id="image-preview" style="display: none;">
+                  <img id="preview-img" src="" alt="Preview">
+                  <button type="button" class="btn btn-secondary btn-sm" id="remove-image">
+                    <i class="bi bi-trash"></i> Remover
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-modal="modal-event">Cancelar</button>
+            <button type="submit" class="btn btn-primary" id="btn-save-event" data-testid="btn-save-event">
+              <i class="bi bi-check-lg"></i> Salvar Evento
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Event Details -->
+  <div class="modal" id="modal-details">
+    <div class="modal-dialog modal-large">
+      <div class="modal-content">
+        <div class="modal-header modal-header-image" id="details-header">
+          <button class="modal-close modal-close-white" data-modal="modal-details">
+            <i class="bi bi-x-lg"></i>
+          </button>
+        </div>
+        <div class="modal-body" id="details-body">
+          <!-- Details will be inserted here -->
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-modal="modal-details">Voltar</button>
+          <button type="button" class="btn btn-primary btn-large" id="btn-buy-tickets">
+            <i class="bi bi-ticket-perforated"></i> Comprar Ingressos
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Delete Confirmation -->
+  <div class="modal" id="modal-delete">
+    <div class="modal-dialog modal-small">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 class="modal-title text-danger">
+            <i class="bi bi-exclamation-triangle warning-icon"></i> Confirmar Exclusão
+          </h3>
+          <button class="modal-close" data-modal="modal-delete">
+            <i class="bi bi-x-lg"></i>
+          </button>
+        </div>
+        <div class="modal-body">
+          <p>Deseja realmente excluir o evento <strong id="delete-event-name"></strong>?</p>
+          <p class="text-danger"><small>⚠️ Esta ação não pode ser desfeita.</small></p>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" data-modal="modal-delete">Cancelar</button>
+          <button class="btn btn-danger" id="btn-confirm-delete" data-testid="btn-confirm-delete">
+            <i class="bi bi-trash"></i> Confirmar Exclusão
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Confetti Canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <script src="app.js" type="module"></script>
+</body>
 </html>
